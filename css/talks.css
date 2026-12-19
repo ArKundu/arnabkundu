@@ -1,0 +1,136 @@
+/* Styles specific to Talks */
+:root {
+  --ink: #24292e;
+  --muted: #515b66;
+  --blue: #1163b8;
+  --rule: #d5dce2;
+  --accent: #68a2de;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 1rem/1.5 Cantarell, system-ui, sans-serif;
+}
+main {
+  max-width: 66rem;
+  margin: clamp(0rem, 2vw, 1.5rem) auto 0;
+  padding: 1rem clamp(1rem, 4.2vw, 3.25rem) 2rem;
+  box-shadow: 0 6px 20px #172b3e1c;
+}
+h2 {
+  font: 400 1.75rem/1.25 Kalam, "Segoe Print", cursive;
+  margin: 0;
+}
+a { color: var(--blue); text-decoration: none; text-underline-offset: .2em; }
+a:hover, a:focus-visible { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.resources {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(.55rem, 2vw, 1.1rem);
+}
+.resources a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.resources a + a::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #96a1aa;
+  margin-right: clamp(.55rem, 2vw, 1.1rem);
+}
+section {
+  position: relative;
+  border-top: 1px solid var(--rule);
+  padding-top: 1.45rem;
+}
+section + section { margin-top: 1.6rem; }
+section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: .45rem;
+  height: .45rem;
+  transform: translate(-50%,-55%) rotate(45deg);
+  background: var(--accent);
+  border: 1px solid white;
+  outline: 1px solid var(--accent);
+  box-shadow: 0 0 0 5px white;
+}
+h2 { margin-bottom: .85rem; }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.45rem clamp(1.75rem, 4vw, 3rem);
+}
+article { display: flex; flex-direction: column; min-width: 0; text-align: center; }
+.recording { display: block; color: inherit; flex: 1; }
+.recording:hover, .recording:focus-visible { color: var(--blue); text-decoration: none; }
+.poster {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #171717;
+}
+.poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* Keep the centre of each recording's poster unobstructed. */
+.poster::before, .poster::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1.5rem);
+  bottom: 4%;
+}
+.poster::before {
+  width: 3rem;
+  height: 2rem;
+  border-radius: .45rem;
+  background: rgb(48 54 62 / 85%);
+  box-shadow: 0 1px 4px #0004;
+}
+.poster::after {
+  bottom: calc(4% + .5rem);
+  left: calc(50% - .32rem);
+  border: .5rem solid transparent;
+  border-left: .8rem solid white;
+  border-right: 0;
+}
+.recording:is(:hover,:focus-visible) .poster::before { background: #155d99ed; }
+@media (max-width: 26rem) {
+  .poster::before { width: 2.5rem; height: 1.55rem; left: calc(50% - 1.25rem); }
+  .poster::after { border-width: .4rem 0 .4rem .65rem; bottom: calc(4% + .375rem); left: calc(50% - .25rem); }
+}
+h3 {
+  margin: .8rem 0 .3rem;
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+  line-height: 1.32;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+p { color: var(--muted); font-size: .96rem; margin: 0; text-wrap: balance; }
+.resources { font-size: .96rem; }
+@media (max-width: 46rem) {
+  main { box-shadow: none; margin-top: 0; padding-bottom: 0; }
+  .gallery { grid-template-columns: minmax(0,1fr); }
+  section { max-width: 32rem; margin-inline: auto; }
+  h2 { font-size: 1.55rem; }
+  .resources { font-size: .94rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .poster::before { transition: background-color .18s ease, transform .18s ease; }
+  .recording:is(:hover,:focus-visible) .poster::before { transform: scale(1.06); }
+}
