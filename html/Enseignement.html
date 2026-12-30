@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Arnab Kundu">
+  <meta name="description" content="Mes cours de mathématiques à Cachan et à Toronto, et un exemple d’équation différentielle à explorer en première année.">
+  <title>Enseignement · Arnab Kundu</title>
+  <link rel="icon" href="../favicon.ico?v=6">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400&amp;family=Kalam:wght@400&amp;display=swap">
+  <link rel="stylesheet" href="../css/page-frame.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #1e2934;
+      background: #fafbfc;
+      font: 1rem/1.54 "Avenir Next", Cantarell, system-ui, sans-serif;
+    }
+    main {
+      max-width: 1000px;
+      width: calc(100% - 48px);
+      margin: 24px auto 0;
+      padding: 16px 24px 28px;
+      background: white;
+      border-radius: 5px;
+      box-shadow: 0 8px 16px #0002;
+    }
+    h1, h2 {
+      margin: 0;
+      font: 400 1.94rem/1.28 "Bradley Hand", Kalam, "Segoe Print", cursive;
+    }
+    h1 { font-size: 2.7rem; color: #1976c4; text-align: center; }
+    strong { font-weight: 700; }
+    p { margin: .5rem 0 0; }
+    a { color: #1269b8; text-decoration: none; }
+    a:hover, a:focus-visible, summary:hover, summary:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: .21em;
+    }
+    :focus-visible { outline: 2px solid #1976c4; outline-offset: 3px; }
+    .ak-page-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: .5rem 0 1rem;
+    }
+    .ak-page-nav a { position: relative; padding: .4rem 1rem; color: #444e5b; }
+    .ak-page-nav a + a::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #96a1aa;
+    }
+    .ak-page-nav a:hover, .ak-page-nav a:focus-visible {
+      color: #1163b8;
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+    .ak-page-nav, .ak-page-footer { font-family: inherit; }
+    .ak-page-footer { text-align: center; margin-top: 24px; padding-top: 8px; line-height: 1.5; }
+    #site-footer .ak-byline::after {
+      content: "·";
+      margin: 0 0.6rem;
+      color: #758394;
+    }
+    @media (max-width: 650px) {
+      .ak-page-footer { margin-top: 0; padding-top: 16px; }
+    }
+    .rule {
+      position: relative;
+      margin: 1rem 0 1.65rem;
+      border-top: 1px solid #c6d2de;
+    }
+    .rule:last-child { margin: 1.65rem 0 0; }
+    .rule::before, .rule::after, .rule span {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      border: 1px solid #82b5ff;
+      background: white;
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+    .rule::before, .rule::after {
+      left: 4px;
+      width: 9px;
+      height: 9px;
+      background: #579afa;
+      box-shadow: inset 0 0 0 2px white;
+    }
+    .rule::after { left: calc(100% - 4px); }
+    article { max-width: 48rem; margin-inline: auto; line-height: 1.65; }
+    article > p { font-size: 1.05rem; }
+    article > p + p { margin-top: 1rem; }
+    section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 31%;
+      align-items: center;
+      gap: .5rem 1.5rem;
+      margin: 1.7rem 0 1.25rem;
+      padding: 1.4rem 0;
+      border-block: 1px solid #d5e0eb;
+    }
+    .question { color: #23384c; font-weight: 600; }
+    svg { display: block; width: 100%; height: auto; }
+    .answer { grid-column: 1 / -1; }
+    .math { font: 1.12em/1.2 "Cambria Math", "Times New Roman", serif; white-space: nowrap; }
+    .origin { color: #536271; font-size: .9rem; margin: 0 0 .38rem; }
+    figure { margin: 0; width: 100%; max-width: 16rem; justify-self: center; text-align: center; }
+    figure svg { margin-inline: auto; }
+    figure label, #static-label { display: block; color: #26527c; }
+    figure input { display: block; margin: .15rem auto 0; width: 85%; height: 1.7rem; accent-color: #1468b0; cursor: pointer; }
+    figure [hidden], figure #static-label[hidden] { display: none; }
+    @media print { figure input { display: none; } }
+    @media (max-width: 400px) { .answer .math { white-space: normal; } }
+
+    summary {
+      cursor: pointer;
+      width: fit-content;
+      color: #1263ab;
+      font-weight: 600;
+      padding-block: .3rem;
+    }
+    summary::marker { font-size: .8em; }
+    .answer p { margin-top: .25rem; }
+    table { width: 100%; margin-top: .7rem; border-collapse: collapse; }
+    th, td { padding: .55rem .5rem; text-align: left; vertical-align: top; }
+    thead th { background: #eff6fc; color: #304e67; font-size: .9rem; }
+    tbody tr { border-bottom: 1px solid #dbe4eb; }
+    tbody th { font-weight: 500; }
+    th:last-child, td:last-child {
+      text-align: right;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .sub, .note { font-size: .9rem; line-height: 1.5; color: #536271; }
+    .sub { display: block; }
+    .note { margin-top: .85rem; }
+    sup { line-height: 0; font-size: .73em; }
+    @media (max-width: 760px) {
+      main { width: 100%; margin: 0; padding: 1rem 1.2rem 1.5rem; box-shadow: none; }
+      h1 { font-size: 2.28rem; }
+      h2 { font-size: 1.7rem; }
+      .ak-page-nav a { font-size: .93rem; padding: .54rem .52rem; }
+      article > p { font-size: 1rem; }
+      section { gap: .5rem .85rem; }
+    }
+    @media (max-width: 600px) {
+      section { grid-template-columns: 1fr; margin-top: 1.3rem; padding: 1.1rem 0; }
+      svg { max-width: 205px; justify-self: center; }
+      .ak-page-nav { margin: .25rem -.6rem .8rem; }
+      th, td { padding: .5rem .22rem; font-size: .9rem; }
+      .sub { font-size: .875rem; }
+      th:first-child { overflow-wrap: anywhere; }
+      th:last-child, td:last-child { padding-left: .35rem; }
+    }
+    @media print {
+      @page { margin: 15mm; }
+      body { background: white; font-family: Arial, sans-serif; }
+      main { width: 100%; margin: 0; padding: 0; box-shadow: none; }
+      .ak-page-nav, .rule, .ak-page-footer, details:not([open]) { display: none; }
+      h1 { margin-bottom: 1rem; }
+      h1::after { content: " · Arnab Kundu"; }
+      section, tr { break-inside: avoid; }
+      summary { list-style: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="ak-page-header">
+      <h1>Enseignement</h1>
+      <nav class="ak-page-nav" aria-label="Navigation principale">
+        <a lang="en" href="../index.html">Home</a>
+        <a lang="en" href="Research.html">Research</a>
+        <a lang="en" href="Seminars.html">Seminars</a>
+        <a lang="en" href="RecordedTalks.html">Talks</a>
+      </nav>
+    </header>
+    <div class="rule" aria-hidden="true"><span></span></div>
+
+    <article aria-label="Mon enseignement">
+      <p id="cachan">À l’IUT de Cachan, j’ai assuré seul pendant trois ans les cours et les travaux dirigés
+        de mathématiques pour une trentaine d’étudiants de première année.
+        <strong>J’enseignais en français.</strong></p>
+
+      <p id="toronto">À l’Université de Toronto, j’ai ensuite coordonné le cours d’introduction à la combinatoire,
+        qui réunissait environ 350 étudiants.</p>
+
+      <!-- Cachan, Équations différentielles, partie 1, p. 2, remarque 2.1.2 et exemple 2.1.3.
+           La formulation, le graphique et la démonstration sont adaptés pour cette page. -->
+      <section id="exemple" aria-labelledby="titre-exemple">
+        <div>
+          <p class="origin">IUT de Cachan · Première année · Équations différentielles</p>
+          <h2 id="titre-exemple">A-t-on trouvé toutes les solutions ?</h2>
+          <p>Pour résoudre <span class="math"><i>y</i>′ = 2<i>y</i></span> sur ℝ, on pense à
+            <span class="math">e<sup>2<i>t</i></sup></span>. On peut même multiplier cette fonction par
+            n’importe quelle constante <span class="math"><i>k</i></span>. Une dérivation suffit à le vérifier.</p>
+          <p>J’aime alors poser la question en sens inverse.</p>
+          <p class="question">Si je vous donne une solution, comment savez-vous qu’elle s’écrit
+            <span class="math"><i>y</i>(<i>t</i>) = <i>k</i>e<sup>2<i>t</i></sup></span> ?</p>
+        </div>
+        <figure>
+          <svg viewBox="0 0 244 187" role="img" aria-labelledby="plot-title plot-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="plot-title">Quelques solutions de l’équation y′ = 2y</title>
+            <desc id="plot-desc">Les courbes de la famille k fois exponentielle de 2t passent par le point de coordonnées 0 et k. Le curseur modifie la courbe en bleu.</desc>
+            <defs><clipPath id="window"><rect x="7" y="6" width="217" height="176" rx="3"/></clipPath></defs>
+            <g stroke="#99aaba" stroke-width="1.1" fill="none">
+              <path d="M5 94H235m-4 -4 4 4-4 4 M127 182V6m-4 4 4 -4 4 4"/>
+              <path d="M30 91v6m194 -6v6M124 60h6m-6 68h6"/>
+            </g>
+            <g font-family="Georgia, serif" font-style="italic" font-size="16" fill="#334d68">
+              <text x="231" y="111">t</text><text x="111" y="16">y</text>
+            </g>
+            <g clip-path="url(#window)" fill="none" stroke="#adbfce" stroke-width="1.35">
+              <path d="M8 96.92 L11 97.11 L14 97.31 L17 97.52 L20 97.74 L23 97.98 L26 98.24 L29 98.51 L32 98.80 L35 99.10 L38 99.43 L41 99.77 L44 100.14 L47 100.53 L50 100.95 L53 101.39 L56 101.87 L59 102.37 L62 102.90 L65 103.47 L68 104.07 L71 104.72 L74 105.40 L77 106.13 L80 106.90 L83 107.72 L86 108.60 L89 109.53 L92 110.52 L95 111.58 L98 112.70 L101 113.89 L104 115.16 L107 116.51 L110 117.95 L113 119.48 L116 121.10 L119 122.83 L122 124.67 L125 126.63 L128 128.71 L131 130.92 L134 133.28 L137 135.79 L140 138.45 L143 141.29 L146 144.31 L149 147.52 L152 150.93 L155 154.56 L158 158.43 L161 162.54 L164 166.91 L167 171.56 L170 176.51 L173 181.78 L176 187.38 L179 193.34 L182 199.68 L185 206.42 L188 213.59 L191 221.22 L194 229.34 L197 237.98 L200 247.16 L203 256.94 L206 267.34 L209 278.40 L212 290.16 L215 302.68 L218 315.99 L221 330.16 L224 345.23 L227 361.26 L230 378.31 L233 396.45"/>
+              <path d="M8 95.46 L11 95.55 L14 95.65 L17 95.76 L20 95.87 L23 95.99 L26 96.12 L29 96.25 L32 96.40 L35 96.55 L38 96.71 L41 96.89 L44 97.07 L47 97.27 L50 97.47 L53 97.70 L56 97.93 L59 98.18 L62 98.45 L65 98.73 L68 99.04 L71 99.36 L74 99.70 L77 100.06 L80 100.45 L83 100.86 L86 101.30 L89 101.77 L92 102.26 L95 102.79 L98 103.35 L101 103.95 L104 104.58 L107 105.26 L110 105.97 L113 106.74 L116 107.55 L119 108.41 L122 109.33 L125 110.31 L128 111.35 L131 112.46 L134 113.64 L137 114.89 L140 116.23 L143 117.64 L146 119.15 L149 120.76 L152 122.47 L155 124.28 L158 126.21 L161 128.27 L164 130.46 L167 132.78 L170 135.26 L173 137.89 L176 140.69 L179 143.67 L182 146.84 L185 150.21 L188 153.80 L191 157.61 L194 161.67 L197 165.99 L200 170.58 L203 175.47 L206 180.67 L209 186.20 L212 192.08 L215 198.34 L218 205.00 L221 212.08 L224 219.61 L227 227.63 L230 236.16 L233 245.23"/>
+              <path d="M8 94.73 L11 94.78 L14 94.83 L17 94.88 L20 94.94 L23 95.00 L26 95.06 L29 95.13 L32 95.20 L35 95.28 L38 95.36 L41 95.44 L44 95.54 L47 95.63 L50 95.74 L53 95.85 L56 95.97 L59 96.09 L62 96.23 L65 96.37 L68 96.52 L71 96.68 L74 96.85 L77 97.03 L80 97.23 L83 97.43 L86 97.65 L89 97.88 L92 98.13 L95 98.39 L98 98.67 L101 98.97 L104 99.29 L107 99.63 L110 99.99 L113 100.37 L116 100.78 L119 101.21 L122 101.67 L125 102.16 L128 102.68 L131 103.23 L134 103.82 L137 104.45 L140 105.11 L143 105.82 L146 106.58 L149 107.38 L152 108.23 L155 109.14 L158 110.11 L161 111.13 L164 112.23 L167 113.39 L170 114.63 L173 115.94 L176 117.34 L179 118.83 L182 120.42 L185 122.10 L188 123.90 L191 125.81 L194 127.84 L197 129.99 L200 132.29 L203 134.73 L206 137.33 L209 140.10 L212 143.04 L215 146.17 L218 149.50 L221 153.04 L224 156.81 L227 160.81 L230 165.08 L233 169.61"/>
+              <path d="M8 93.27 L11 93.22 L14 93.17 L17 93.12 L20 93.06 L23 93.00 L26 92.94 L29 92.87 L32 92.80 L35 92.72 L38 92.64 L41 92.56 L44 92.46 L47 92.37 L50 92.26 L53 92.15 L56 92.03 L59 91.91 L62 91.77 L65 91.63 L68 91.48 L71 91.32 L74 91.15 L77 90.97 L80 90.77 L83 90.57 L86 90.35 L89 90.12 L92 89.87 L95 89.61 L98 89.33 L101 89.03 L104 88.71 L107 88.37 L110 88.01 L113 87.63 L116 87.22 L119 86.79 L122 86.33 L125 85.84 L128 85.32 L131 84.77 L134 84.18 L137 83.55 L140 82.89 L143 82.18 L146 81.42 L149 80.62 L152 79.77 L155 78.86 L158 77.89 L161 76.87 L164 75.77 L167 74.61 L170 73.37 L173 72.06 L176 70.66 L179 69.17 L182 67.58 L185 65.90 L188 64.10 L191 62.19 L194 60.16 L197 58.01 L200 55.71 L203 53.27 L206 50.67 L209 47.90 L212 44.96 L215 41.83 L218 38.50 L221 34.96 L224 31.19 L227 27.19 L230 22.92 L233 18.39"/>
+              <path d="M8 92.54 L11 92.45 L14 92.35 L17 92.24 L20 92.13 L23 92.01 L26 91.88 L29 91.75 L32 91.60 L35 91.45 L38 91.29 L41 91.11 L44 90.93 L47 90.73 L50 90.53 L53 90.30 L56 90.07 L59 89.82 L62 89.55 L65 89.27 L68 88.96 L71 88.64 L74 88.30 L77 87.94 L80 87.55 L83 87.14 L86 86.70 L89 86.23 L92 85.74 L95 85.21 L98 84.65 L101 84.05 L104 83.42 L107 82.74 L110 82.03 L113 81.26 L116 80.45 L119 79.59 L122 78.67 L125 77.69 L128 76.65 L131 75.54 L134 74.36 L137 73.11 L140 71.77 L143 70.36 L146 68.85 L149 67.24 L152 65.53 L155 63.72 L158 61.79 L161 59.73 L164 57.54 L167 55.22 L170 52.74 L173 50.11 L176 47.31 L179 44.33 L182 41.16 L185 37.79 L188 34.20 L191 30.39 L194 26.33 L197 22.01 L200 17.42 L203 12.53 L206 7.33 L209 1.80 L212 -4.08 L215 -10.34 L218 -17.00 L221 -24.08 L224 -31.61 L227 -39.63 L230 -48.16 L233 -57.23"/>
+              <path d="M8 91.08 L11 90.89 L14 90.69 L17 90.48 L20 90.26 L23 90.02 L26 89.76 L29 89.49 L32 89.20 L35 88.90 L38 88.57 L41 88.23 L44 87.86 L47 87.47 L50 87.05 L53 86.61 L56 86.13 L59 85.63 L62 85.10 L65 84.53 L68 83.93 L71 83.28 L74 82.60 L77 81.87 L80 81.10 L83 80.28 L86 79.40 L89 78.47 L92 77.48 L95 76.42 L98 75.30 L101 74.11 L104 72.84 L107 71.49 L110 70.05 L113 68.52 L116 66.90 L119 65.17 L122 63.33 L125 61.37 L128 59.29 L131 57.08 L134 54.72 L137 52.21 L140 49.55 L143 46.71 L146 43.69 L149 40.48 L152 37.07 L155 33.44 L158 29.57 L161 25.46 L164 21.09 L167 16.44 L170 11.49 L173 6.22 L176 0.62 L179 -5.34 L182 -11.68 L185 -18.42 L188 -25.59 L191 -33.22 L194 -41.34 L197 -49.98 L200 -59.16 L203 -68.94 L206 -79.34 L209 -90.40 L212 -102.16 L215 -114.68 L218 -127.99 L221 -142.16 L224 -157.23 L227 -173.26 L230 -190.31 L233 -208.45"/>
+              <path id="curve" stroke="#1167b3" stroke-width="2.55" d="M8 92.54 L11 92.45 L14 92.35 L17 92.24 L20 92.13 L23 92.01 L26 91.88 L29 91.75 L32 91.60 L35 91.45 L38 91.29 L41 91.11 L44 90.93 L47 90.73 L50 90.53 L53 90.30 L56 90.07 L59 89.82 L62 89.55 L65 89.27 L68 88.96 L71 88.64 L74 88.30 L77 87.94 L80 87.55 L83 87.14 L86 86.70 L89 86.23 L92 85.74 L95 85.21 L98 84.65 L101 84.05 L104 83.42 L107 82.74 L110 82.03 L113 81.26 L116 80.45 L119 79.59 L122 78.67 L125 77.69 L128 76.65 L131 75.54 L134 74.36 L137 73.11 L140 71.77 L143 70.36 L146 68.85 L149 67.24 L152 65.53 L155 63.72 L158 61.79 L161 59.73 L164 57.54 L167 55.22 L170 52.74 L173 50.11 L176 47.31 L179 44.33 L182 41.16 L185 37.79 L188 34.20 L191 30.39 L194 26.33 L197 22.01 L200 17.42 L203 12.53 L206 7.33 L209 1.80 L212 -4.08 L215 -10.34 L218 -17.00 L221 -24.08 L224 -31.61 L227 -39.63 L230 -48.16 L233 -57.23"/>
+            </g>
+            <circle id="initial" cx="127" cy="77" r="4.3" fill="#b94b19" stroke="white" stroke-width="1.3"/>
+          </svg>
+          <span class="math" id="static-label"><i>y</i>(0) = <i>k</i> = 1</span>
+          <div id="chooser" hidden>
+            <label for="parameter" class="math"><i>y</i>(0) = <i>k</i> = <output id="value" for="parameter">1</output></label>
+            <input id="parameter" type="range" min="-2" max="2" step="0.1" value="1" aria-label="Valeur de k, la valeur initiale de la solution">
+          </div>
+        </figure>
+        <details class="answer">
+          <summary>Une preuve en deux lignes</summary>
+          <p>Partons d’une solution quelconque <span class="math"><i>y</i></span>. La fonction
+            <span class="math"><i>t</i> ↦ e<sup>−2<i>t</i></sup><i>y</i>(<i>t</i>)</span> a pour dérivée
+            <span class="math">e<sup>−2<i>t</i></sup>(<i>y</i>′(<i>t</i>) − 2<i>y</i>(<i>t</i>)) = 0</span>.</p>
+          <p>Elle est donc constante, égale à sa valeur en zéro. Ainsi
+            <span class="math"><i>y</i>(<i>t</i>) = <i>y</i>(0)e<sup>2<i>t</i></sup></span>.
+            La preuve vaut aussi pour la solution nulle.</p>
+        </details>
+      </section>
+      <script>
+        (() => {
+          const el = id => document.getElementById(id);
+          const slider = el('parameter');
+          function plot() {
+            const k = Number(slider.value);
+            const d = [];
+            for (let x = 8; x <= 234; x += 2) {
+              const y = 94 - 17 * k * Math.exp(2 * (x - 127) / 97);
+              d.push((x === 8 ? 'M' : 'L') + x + ' ' + y.toFixed(2));
+            }
+            el('curve').setAttribute('d', d.join(' '));
+            el('initial').setAttribute('cy', 94 - 17 * k);
+            el('value').value = k.toLocaleString('fr-FR').replace('-', '−');
+          }
+          slider.addEventListener('input', plot);
+          plot();
+          el('static-label').hidden = true;
+          el('chooser').hidden = false;
+        })();
+      </script>
+
+      <details id="cours">
+        <summary>Détail des enseignements à Cachan et à Toronto (336 h)</summary>
+        <table aria-label="Cours et heures assurées">
+          <thead>
+            <tr><th scope="col">Cours</th><th scope="col">Année d’études</th><th scope="col">Volume</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Mathématiques I<span class="sub">IUT de Cachan, Université Paris-Saclay · 2020–2023</span></th>
+              <td>1<sup>re</sup> année</td><td>192 h</td>
+            </tr>
+            <tr>
+              <th scope="row">Algèbre linéaire I<span class="sub">Toronto · MAT223</span></th>
+              <td>1<sup>re</sup> et 2<sup>e</sup> années</td><td>72 h</td>
+            </tr>
+            <tr>
+              <th scope="row">Algèbre linéaire II<span class="sub">Toronto · MAT224</span></th>
+              <td>1<sup>re</sup> et 2<sup>e</sup> années</td><td>36 h</td>
+            </tr>
+            <tr>
+              <th scope="row">Introduction à la combinatoire<span class="sub">Toronto · MAT344</span></th>
+              <td>3<sup>e</sup> et 4<sup>e</sup> années</td><td>36 h</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">À Toronto (2023–2025), j’étais responsable d’une section de chaque cours d’algèbre linéaire
+          et responsable principal du cours de combinatoire. Pour ce dernier, nous étions deux enseignants
+          et environ huit chargés de TD.</p>
+      </details>
+    </article>
+    <div class="rule" aria-hidden="true"><span></span></div>
+  </main>
+  <footer class="ak-page-footer" id="site-footer">
+    Arnab Kundu
+  </footer>
+  <script src="footer.js"></script>
+</body>
+</html>
