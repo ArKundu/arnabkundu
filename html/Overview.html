@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Arnab Kundu">
+<meta name="description" content="A short overview of my research: presentation lemmas, purity for motivic cohomology, and the conjectures of Gersten and Grothendieck–Serre.">
+<title>Research overview · Arnab Kundu</title>
+<link rel="icon" href="../favicon.ico?v=6">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400&amp;family=Kalam:wght@400&amp;display=swap">
+<link rel="stylesheet" href="../css/page-frame.css">
+<style>
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:#fafbfc;color:#1e2934;font:17px/1.65 Cantarell,"Avenir Next",sans-serif}
+main{max-width:860px;margin:24px auto;padding:20px clamp(16px,6vw,64px) 40px;background:#fff;border-radius:5px;box-shadow:0 8px 16px #0002}
+.ak-page-header h1,main h2{font-family:Kalam,"Bradley Hand","Segoe Print",cursive;font-weight:400;line-height:1.3;text-wrap:balance}
+.ak-page-header h1{font-size:40px;color:#1976c4;text-align:center;margin:0}
+main h2{font-size:25px;margin:28px 0 8px;scroll-margin-top:16px}
+a{color:#1269b8;text-underline-offset:.14em}
+a:focus-visible{outline:2px solid #1976c4;outline-offset:3px}
+p{margin:0 0 .95em}
+sub,sup{line-height:0;font-size:.72em}
+.coeff{white-space:nowrap}
+.ak-page-nav{display:flex;justify-content:center;flex-wrap:wrap;gap:0;margin:4px 0}
+.ak-page-nav a{display:inline-flex;align-items:center;position:relative;min-height:44px;color:#444e5b;text-decoration:none;padding:8px clamp(9px,2.1vw,17px)}
+.ak-page-nav a+a::before{content:"";position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:3px;height:3px;border-radius:50%;background:#96a1aa}
+.ak-page-nav a:hover,.ak-page-nav a:focus-visible{text-decoration:underline}
+.rule{position:relative;border-top:1px solid #c6d2de;margin:14px 0 26px}
+.rule::before,.rule::after,.rule span{content:"";position:absolute;top:-1px;left:4px;width:9px;height:9px;border:1px solid #82b5ff;background:#579afa;box-shadow:inset 0 0 0 2px #fff;transform:translate(-50%,-50%) rotate(45deg)}
+.rule::after{left:calc(100% - 4px)}.rule span{left:50%;width:6px;height:6px;background:#fff}
+.ak-page-footer{text-align:center;font-size:13px;color:#58616d;padding:8px 0 20px}
+.map{max-width:680px;margin:6px auto 22px}
+.map svg{display:block;width:100%;height:auto;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.4;stroke:#2b4356}
+.map svg text{font:21px Kalam,"Bradley Hand","Segoe Print",cursive;fill:#2b4356;stroke:none}
+.map svg .big{font-size:29px}
+.w{filter:url(#wob)}
+.b{stroke:#1976c4}.g{stroke:#0b806f}.o{stroke:#b95329}.n{stroke:#587591}
+.map svg text.b{fill:#1264ac;stroke:none}.map svg text.g{fill:#076f60;stroke:none}.map svg text.o{fill:#a74721;stroke:none}
+.k{stroke-width:3.8}
+.map a{cursor:pointer}
+.map a:hover text,.map a:focus-visible text{text-decoration:underline}
+.map .phone-map{display:none;stroke-width:1.85}
+.map .phone-map .w{filter:none}
+.map .phone-map text{font-size:17px}
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.6}
+ main{margin:0;box-shadow:none;padding:16px clamp(16px,5vw,28px) 26px}
+ .ak-page-header h1{font-size:clamp(28px,8.5vw,34px)}
+ .ak-page-nav{margin:0 -6px;font-size:clamp(14px,4vw,16px)}
+ .ak-page-nav a{padding:7px clamp(6px,2.3vw,12px)}
+ .rule{margin:8px 0 16px}
+ main h2{font-size:23px;margin-top:24px}
+ .map{max-width:390px;margin:4px auto 16px}
+ .map .wide-map{display:none}
+ .map .phone-map{display:block}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;pointer-events:none" aria-hidden="true"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
+<main>
+<header class="ak-page-header">
+<h1>Research overview</h1>
+<nav class="ak-page-nav" aria-label="Main navigation">
+<a href="../index.html">Home</a>
+<a href="Research.html">Research</a>
+<a href="Seminars.html">Seminars</a>
+<a href="RecordedTalks.html">Talks</a>
+<a href="Overview.html">Blog</a>
+</nav>
+</header>
+<div class="rule" aria-hidden="true"><span></span></div>
+
+<figure class="map">
+<svg viewBox="0 0 760 390" class="wide-map" role="group" aria-label="The presentation lemma at the top, with arrows to purity for motivic cohomology, Gersten's conjecture for K-theory and the Grothendieck–Serre conjecture.">
+<g class="w">
+<path class="b k" fill="#eef7ff" d="M212 88C206 34 300 22 384 22S556 34 550 90S470 150 378 150S216 146 212 88Z"/>
+<path class="n" d="M256 154C236 190 206 220 172 244M270 160C250 196 218 230 184 254M192 226L162 262L206 256"/>
+<path class="n" d="M373 162C376 190 374 214 375 240M389 162C392 190 390 214 391 240M362 230L383 258L404 230"/>
+<path class="n" d="M494 160C514 196 546 230 578 254M508 154C526 190 556 220 590 244M556 256L600 262L570 226"/>
+<path class="o" fill="#fff7ec" d="M12 322C10 278 62 270 122 270S240 280 238 324S184 372 122 372S14 366 12 322Z"/>
+<path class="g" fill="#eefaf6" d="M264 322C262 280 320 270 382 270S500 280 498 324S444 372 382 372S266 364 264 322Z"/>
+<path class="g" fill="#eefaf6" d="M524 324C522 278 580 270 640 270S750 278 748 322S700 372 638 372S526 368 524 324Z"/>
+</g>
+<text class="b big" x="381" y="82" text-anchor="middle">Presentation lemma</text>
+<text x="381" y="114" text-anchor="middle">beyond noetherian bases</text>
+<a href="#purity" aria-label="Purity for motivic cohomology"><rect x="10" y="267" width="230" height="112" rx="50" fill="transparent" stroke="none"/><text class="o" x="125" y="315" text-anchor="middle">Purity for</text><text class="o" x="125" y="343" text-anchor="middle">motivic cohomology</text></a>
+<a href="#gersten" aria-label="Gersten’s conjecture for K-theory"><rect x="264" y="267" width="230" height="112" rx="50" fill="transparent" stroke="none"/><text class="g" x="381" y="315" text-anchor="middle">Gersten's conjecture</text><text class="g" x="381" y="343" text-anchor="middle">for K-theory</text></a>
+<a href="#torsors" aria-label="Grothendieck–Serre conjecture"><rect x="520" y="267" width="230" height="112" rx="50" fill="transparent" stroke="none"/><text class="g" x="637" y="315" text-anchor="middle">Grothendieck–Serre</text><text class="g" x="637" y="343" text-anchor="middle">conjecture</text></a>
+</svg>
+<svg class="phone-map" viewBox="0 0 340 283" role="group" aria-label="The presentation lemma and its three applications">
+<g class="w">
+<path class="b" fill="#eef7ff" d="M37 37C34 8 103 5 170 6S305 7 303 38S225 71 169 70S39 70 37 37Z"/>
+<path class="n" d="M65 60Q21 61 21 91L22 229Q22 247 47 247L71 247M63 241L72 247L63 253"/>
+<path class="n" d="M21 96Q21 112 47 112H71M63 106L72 112L63 118 M22 164Q22 180 47 180L71 180M63 174L72 180L63 186"/>
+</g>
+<text class="b" x="170" y="34" text-anchor="middle" style="font-size:20px">Presentation lemma</text>
+<text x="170" y="55" text-anchor="middle" style="font-size:15px">beyond noetherian bases</text>
+<a href="#purity" transform="translate(0 112)" aria-label="Purity for motivic cohomology">
+<path class="w o" fill="#fff7ec" d="M81 0C80 -26 143 -28 205 -28S328 -27 327 1S263 28 204 28S82 27 81 0Z"/>
+<text class="o" x="204" y="-3" text-anchor="middle">Purity for</text>
+<text class="o" x="204" y="16" text-anchor="middle">motivic cohomology</text>
+</a>
+<a href="#gersten" transform="translate(0 179)" aria-label="Gersten's conjecture for K-theory">
+<path class="w g" fill="#eefaf6" d="M81 0C80 -26 143 -28 205 -28S328 -27 327 1S263 28 204 28S82 27 81 0Z"/>
+<text class="g" x="204" y="-3" text-anchor="middle">Gersten's conjecture</text>
+<text class="g" x="204" y="16" text-anchor="middle">for K-theory</text>
+</a>
+<a href="#torsors" transform="translate(0 246)" aria-label="Grothendieck–Serre conjecture">
+<path class="w g" fill="#eefaf6" d="M81 0C80 -26 143 -28 205 -28S328 -27 327 1S263 28 204 28S82 27 81 0Z"/>
+<text class="g" x="204" y="-3" text-anchor="middle">Grothendieck–Serre</text>
+<text class="g" x="204" y="16" text-anchor="middle">conjecture</text>
+</a>
+</svg>
+</figure>
+
+<p>I work in arithmetic geometry, mostly in mixed characteristic, where the natural base rings are often not noetherian. My main contribution is to extend the presentation lemma to such bases, and to use it to prove the results below.</p>
+
+<h2 id="purity">Purity of motivic cohomology in mixed characteristic</h2>
+<p>In <a href="https://www.arnabkundu.com/html/Research.html#beilinson" title="Beilinson–Lichtenbaum phenomenon for motivic cohomology">our paper</a>, <a href="https://tessbouis.com">Tess Bouis</a> and I prove that the motivic cohomology of a smooth scheme over a perfectoid valuation ring, with <span class="coeff">ℤ/<i>p</i><sup><i>k</i></sup></span>-coefficients, depends only on the generic fibre. This rests on the Beilinson–Lichtenbaum comparison, which we prove over any valuation ring: with these coefficients, the motivic cohomology recently constructed by Elmanto–Morrow and Bouis is locally a truncation of the syntomic cohomology of Bhatt–Lurie. As an application, we refine the purity result in <i>K</i>-theory that Nizioł used to prove Fontaine's crystalline conjecture (see the <a href="../Files/MSRI.pdf">slides from my five-minute talk at SLMath</a>).</p>
+
+<h2 id="gersten">Gersten's conjecture for algebraic <i>K</i>-theory</h2>
+<p>The above builds on my work on Gersten's conjecture for algebraic <i>K</i>-theory. Quillen proved the conjecture for smooth varieties over a field, and deduced Bloch's formula in every codimension. His main tool was a presentation lemma, later refined by Gabber. It plays the role of a tubular neighbourhood theorem in algebraic geometry, and it is also behind the Bloch–Ogus theorem and Morel's connectivity theorem in 𝔸<sup>1</sup>-homotopy theory.</p>
+<p>I prove <a href="https://www.arnabkundu.com/html/Research.html#gersten" title="Gersten’s injectivity for smooth algebras over valuation rings">presentation lemmas over valuation rings</a>, building on <a href="https://www.arnabkundu.com/html/Research.html#thesis-0" title="Torsors on smooth algebras over valuation rings">my thesis work</a>. Using this, I reduce Gersten's injectivity for smooth algebras over a valuation ring to the valuation ring itself.</p>
+<h2 id="torsors">Grothendieck–Serre conjecture for <i>G</i>-torsors</h2>
+<p>All this started with <a href="https://www.arnabkundu.com/html/Research.html#thesis-0" title="Torsors on smooth algebras over valuation rings">my thesis</a> on the Grothendieck–Serre conjecture, the non-abelian version of Gersten's injectivity for <i>G</i>-torsors. It predicts that a generically trivial torsor under a reductive group is locally trivial. For smooth algebras over a valuation ring of rank one, I proved it for <a href="https://www.arnabkundu.com/html/Research.html#thesis-0" title="Torsors on smooth algebras over valuation rings">quasi-split groups</a> (a result obtained independently by <a href="https://arxiv.org/abs/2301.13206" title="Purity and quasi-split torsors over Prüfer bases, Theorem 8.1(ii)">Guo and Liu</a>), and later for <a href="https://www.arnabkundu.com/html/Research.html#isotropic" title="Isotropic torsors on smooth algebras over Prüfer rings">all totally isotropic groups</a>.</p>
+</main>
+<footer class="ak-page-footer" id="site-footer">Arnab Kundu</footer>
+<script src="footer.js"></script>
+</body>
+</html>

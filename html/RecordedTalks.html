@@ -157,8 +157,17 @@ footer { padding: 1.3rem .6rem; font-size: .8rem; color: var(--muted); text-alig
   .recording:is(:hover,:focus-visible) .poster::before { transform: scale(1.06); }
 }
 
+/* Highlight a talk reached through a direct link */
+
+article:target {
+    background: #f0f7ff;
+    box-shadow: 0 0 0 7px #f0f7ff;
+    scroll-margin-top: 40px;
+}
+
   </style>
   <link rel="stylesheet" href="../css/page-frame.css">
+  <script defer src="papers.js"></script>
 </head>
 <body>
   <main>
@@ -169,12 +178,41 @@ footer { padding: 1.3rem .6rem; font-size: .8rem; color: var(--muted); text-alig
         <a href="Research.html">Research</a>
         <a href="Seminars.html">Seminars</a>
         <a href="RecordedTalks.html" aria-current="page">Talks</a>
+         <a href="Overview.html">Blog</a>
     </nav>
 </header>
 
     <section aria-labelledby="research">
       <h2 id="research">Research talks</h2>
       <div class="gallery">
+        <!--<article id="milnor-conjecture">
+          
+          <a class="recording" href="https://vimeo.com/1235954019?fl=pl&amp;fe=vl">
+                      
+          <span class="poster" aria-hidden="true">
+                        
+            <img src="https://i.vimeocdn.com/video/2212325893-bf7522a4a553bcd81eee771a35093fe99947c389a544f32896a1df1b2ef95e25-d_2400?region=us" alt="">
+                      
+          </span>
+                      
+          <h3>Milnor’s conjecture in mixed characteristic 2</h3>
+                    
+          </a>
+                    
+          <p>Motivic Homotopy Theory programme<br>SLMath, Berkeley · <time datetime="2026-10-13">13 October 2026</time></p>
+                    
+          <div class="resources">
+                      
+            <a href="https://vimeo.com/1235954019?fl=pl&amp;fe=vl" aria-label="Recording of the talk on Milnor’s conjecture">Recording</a>
+                        
+            <a href="Research.html#milnor">Paper</a>                        
+            <a href="https://www.slmath.org/seminars/29486" aria-label="SLMath seminar page for the talk on Milnor’s conjecture">Programme</a>
+                    
+          </div>
+                  
+          </article>-->
+
+
         <article id="parahoric">
           <a class="recording" href="https://drive.google.com/file/d/10-MaOTIKBAIeFjgyjAeTG8L0HYHL_Ggw/view">
             <span class="poster" aria-hidden="true">
@@ -188,7 +226,7 @@ footer { padding: 1.3rem .6rem; font-size: .8rem; color: var(--muted); text-alig
           <p>Number Theory Seminar<br>University of Toronto · <time datetime="2024-10-16">16 October 2024</time></p>
           <div class="resources">
             <a href="https://drive.google.com/file/d/10-MaOTIKBAIeFjgyjAeTG8L0HYHL_Ggw/view" aria-label="Recording of the Toronto talk">Recording</a>
-            <a href="https://arxiv.org/abs/2603.05554" aria-label="Paper on reductification of parahoric group schemes">Paper</a>
+            <!--<a href="https://arxiv.org/abs/2603.05554" aria-label="Paper on reductification of parahoric group schemes">Paper</a>--><a href="Research.html#reductification">Paper</a>
             <a href="https://sites.google.com/view/ntseminar/home" aria-label="Toronto Number Theory Seminar programme">Programme</a>
           </div>
         </article>
@@ -203,7 +241,7 @@ footer { padding: 1.3rem .6rem; font-size: .8rem; color: var(--muted); text-alig
           <p>Algebraic <i>K</i>-theory and Brauer Groups<br>CMO, Oaxaca · <time datetime="2024-06-25">25 June 2024</time></p>
           <div class="resources">
             <a href="https://www.birs.ca/events/2024/5-day-workshops/24w5309/videos/watch/202406251000-Kundu.html" aria-label="Recording of the Oaxaca talk">Recording</a>
-            <a href="https://arxiv.org/abs/2506.09910" aria-label="Paper on the Beilinson–Lichtenbaum phenomenon for motivic cohomology">Paper</a>
+            <!--<a href="https://arxiv.org/abs/2506.09910" aria-label="Paper on the Beilinson–Lichtenbaum phenomenon for motivic cohomology">Paper</a>--><a href="Research.html#beilinson">Paper</a>
             <a href="https://www.birs.ca/events/2024/5-day-workshops/24w5309/schedule" aria-label="Programme of the BIRS workshop in Oaxaca">Programme</a>
           </div>
         </article>
